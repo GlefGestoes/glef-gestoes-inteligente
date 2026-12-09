@@ -32,18 +32,41 @@ document.querySelectorAll('.nav-links a').forEach(item => {
 // =========================================
 const contactForm = document.getElementById('contactForm');
 if (contactForm) {
+    // O site não tem servidor para receber mensagens, então o pedido segue pelo WhatsApp da Glef:
+    // o visitante clica em "Enviar", o WhatsApp abre com tudo preenchido e ele confirma o envio por lá.
     contactForm.addEventListener('submit', function (e) {
         e.preventDefault();
         const btn = this.querySelector('button[type="submit"]');
         const originalText = btn.innerText;
-        btn.innerText = 'Enviando...';
+        const dados = new FormData(this);
+        const servicoSelect = this.querySelector('#service');
+        const servico = servicoSelect.options[servicoSelect.selectedIndex].text;
+        const mensagem = String(dados.get('message') || '').slice(0, 1200);
+
+        const texto =
+            'Olá! Gostaria de solicitar um orçamento.\n\n' +
+            '*Nome:* ' + dados.get('name') + '\n' +
+            '*E-mail:* ' + dados.get('email') + '\n' +
+            '*Serviço:* ' + servico + '\n' +
+            '*Mensagem:* ' + mensagem;
+        const url = 'https://wa.me/5592984801522?text=' + encodeURIComponent(texto);
+
+        // abre a partir do clique (evita bloqueio de pop-up)
+        const link = document.createElement('a');
+        link.href = url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        btn.innerText = 'Abrindo o WhatsApp...';
         btn.style.opacity = '0.7';
         setTimeout(() => {
-            alert('Obrigado por sua mensagem! Entraremos em contato em breve.');
             this.reset();
             btn.innerText = originalText;
             btn.style.opacity = '1';
-        }, 1500);
+        }, 2500);
     });
 }
 
