@@ -3,7 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Glef - Gestões Inteligente</title>
+    <title>Glef - Gestões Inteligentes | Contabilidade, Fiscal, RH e Desenvolvimento Web</title>
+    <meta name="description" content="Glef: contabilidade, consultoria fiscal, RH e desenvolvimento web para empresas em Iranduba e Manaus. Simuladores tributários gratuitos, gerador de recibos e certificado digital.">
+    <link rel="canonical" href="https://www.glef.com.br/">
+    <meta name="theme-color" content="#111214">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Glef - Gestões Inteligentes">
+    <meta property="og:title" content="Glef - Gestões Inteligentes">
+    <meta property="og:description" content="Contabilidade, fiscal, RH e desenvolvimento web para impulsionar sua empresa. Simuladores tributários e ferramentas gratuitas.">
+    <meta property="og:url" content="https://www.glef.com.br/">
+    <meta property="og:image" content="https://www.glef.com.br/img/logocomnome.jpeg">
+    <meta name="twitter:card" content="summary">
     <link rel="icon" href="./img/logoico.ico?v=2" type="image/x-icon">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="./css/style.css">
@@ -12,6 +23,9 @@
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
+      // Privacidade (LGPD): a medição só é liberada depois que o visitante aceita os cookies (js/consent.js)
+      gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+      try { if (localStorage.getItem('glef_cookies') === 'granted') gtag('consent', 'update', { analytics_storage: 'granted' }); } catch (e) {}
       gtag('js', new Date());
       gtag('config', 'G-64R4XPQ2B7');
     </script>
@@ -102,6 +116,7 @@
                     <div class="calc-tabs-header">
                         <i class="fas fa-calculator"></i>
                         <span>Simulador Tributário</span>
+                        <small class="calc-note">Valores estimados. Não substituem a análise de um contador.</small>
                     </div>
                     <div class="calc-tabs">
                         <button class="calc-tab active" data-tab="simples-nacional">Simples Nacional</button>
@@ -852,6 +867,7 @@
                             </div>
                             
                             <button type="submit" class="btn reveal delay-5">Enviar Solicitação</button>
+                            <p class="form-note">Ao enviar, abriremos o WhatsApp com a sua mensagem pronta. O envio só acontece quando você confirmar por lá.</p>
                         </form>
                     </div>
                 </div>
@@ -905,6 +921,43 @@
                 </div>
             </div>
         </section>
+
+        <!-- ============ CARROSSEL 3D: LOGOS DE CLIENTES ============
+             COMO EDITAR (máximo de 5 logos):
+             - Trocar uma logo: altere o src (e o alt) de uma das linhas "cl-card" abaixo.
+             - Remover: apague a linha <div class="cl-card">...</div> inteira.
+             - Adicionar (até 5): copie uma linha e mude o src. Acima de 5, só as 5 primeiras aparecem.
+             - Logo clicável (opcional): troque <div class="cl-card">...</div> por
+               <a class="cl-card" href="https://site-do-cliente.com.br" target="_blank" rel="noopener noreferrer">...</a>
+             Dica: use PNG/SVG de fundo transparente, na horizontal (ex.: 420x260 px). Se apagar todas, a seção some sozinha. -->
+        <section id="clientes" class="section dark cl-section" aria-labelledby="clTitle">
+            <div class="container">
+                <div class="section-title">
+                    <h2 class="reveal" id="clTitle">Quem confia na Glef</h2>
+                    <p class="reveal delay-1">Empresas e profissionais que contam com a gente na contabilidade e na tecnologia.</p>
+                </div>
+
+                <div class="cl-stage reveal delay-2" id="clStage" tabindex="0" role="group" aria-roledescription="carrossel" aria-label="Logos de clientes da Glef. Use as setas do teclado ou arraste para girar.">
+                    <div class="cl-bg cl-bg-glow" aria-hidden="true"></div>
+                    <div class="cl-bg cl-bg-far" aria-hidden="true"></div>
+                    <div class="cl-bg cl-bg-near" aria-hidden="true"></div>
+                    <div class="cl-floor" aria-hidden="true"></div>
+                    <div class="cl-view">
+                        <div class="cl-ring" id="clRing">
+                            <div class="cl-card"><img src="./img/clientes/cliente-1.svg" alt="Cliente 1" width="420" height="260" draggable="false"></div>
+                            <div class="cl-card"><img src="./img/clientes/cliente-2.svg" alt="Cliente 2" width="420" height="260" draggable="false"></div>
+                            <div class="cl-card"><img src="./img/clientes/cliente-3.svg" alt="Cliente 3" width="420" height="260" draggable="false"></div>
+                            <div class="cl-card"><img src="./img/clientes/cliente-4.svg" alt="Cliente 4" width="420" height="260" draggable="false"></div>
+                            <div class="cl-card"><img src="./img/clientes/cliente-5.svg" alt="Cliente 5" width="420" height="260" draggable="false"></div>
+                        </div>
+                    </div>
+                </div>
+                <p class="cl-hint" aria-hidden="true">
+                    <span class="cl-hint-mouse">Segure e arraste para girar. Arraste para cima ou para baixo para inclinar.</span>
+                    <span class="cl-hint-touch">Toque e segure, depois arraste para girar e inclinar.</span>
+                </p>
+            </div>
+        </section>
     </main>
 
     <footer class="reveal">
@@ -914,7 +967,6 @@
                     <h3>GLEF - Gestões Inteligentes</h3>
                     <p>Especialistas em soluções contábeis, fiscais, de RH e desenvolvimento web para empresas que buscam eficiência e crescimento.</p>
                     <div class="social-icons">
-                        <a href="" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
                         <a href="https://www.instagram.com/sro_gabriel_dantas?igsh=eWwyMW85c255dmhx" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
                         <a href="https://www.linkedin.com/in/gabriel-dantas-3010a488?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a>
                         <a href="https://wa.me/5592984801522?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre..." aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i></a>
@@ -935,11 +987,11 @@
                 <div class="footer-column reveal delay-3">
                     <h3>Nossos Serviços</h3>
                     <ul class="footer-links">
-                        <li><a href="#">Contabilidade</a></li>
-                        <li><a href="#">Consultoria Fiscal</a></li>
-                        <li><a href="#">Gestão de RH</a></li>
-                        <li><a href="#">Desenvolvimento Web</a></li>
-                        <li><a href="#">Sistemas Personalizados</a></li>
+                        <li><a href="#contabil">Contabilidade</a></li>
+                        <li><a href="#contabil">Consultoria Fiscal</a></li>
+                        <li><a href="https://inspirarhconsultoria.com/" target="_blank" rel="noopener noreferrer">Gestão de RH</a></li>
+                        <li><a href="#dev">Desenvolvimento Web</a></li>
+                        <li><a href="#dev">Sistemas Personalizados</a></li>
                     </ul>
                 </div>
                 
@@ -954,8 +1006,9 @@
                 </div>
             </div>
             
-            <div class="copyright reveal delay-5">
+            <div class="copyright">
                 <p>© 2026 GLEF - Gestões Inteligentes. Todos os direitos reservados. | CNPJ: 49.967.749/0001-00</p>
+                <p class="legal-links"><a href="/privacidade.html">Política de Privacidade</a> <span aria-hidden="true">|</span> <button type="button" class="link-btn" data-cookie-prefs>Preferências de cookies</button></p>
             </div>
         </div>
     </footer>
@@ -987,5 +1040,7 @@
     </div>
 
     <script src="./js/script.js"></script>
+    <script src="./js/clientes.js"></script>
+    <script src="./js/consent.js"></script>
 </body>
 </html>
