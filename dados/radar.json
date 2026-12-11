@@ -1,0 +1,51 @@
+{
+  "atualizado_em": "2026-12-09",
+  "itens": [
+    {
+      "id": "2026-12-09-consulta-altas-rendas",
+      "data": "2026-12-09",
+      "categoria": "Imposto de Renda",
+      "prioridade": "alta",
+      "prazo": "2026-12-13",
+      "titulo": "Consulta pública sobre IR das altas rendas e dos dividendos vai até 13/12",
+      "resumo": "A Receita Federal prorrogou, de 9 para 13 de dezembro de 2026 (domingo), o prazo para contribuições à minuta de Instrução Normativa que regulamenta a tributação mínima do IRPF para altas rendas e a tributação de lucros e dividendos pagos no Brasil e no exterior.",
+      "base": "Lei nº 15.270/2025 (minuta de Instrução Normativa em consulta pública).",
+      "vigencia": "A prorrogação só estende o prazo da consulta. A norma final ainda será publicada.",
+      "publico": "Empresas que distribuem lucros e dividendos, sócios, pessoas físicas de alta renda, contadores e entidades representativas.",
+      "providencia": "Ler a minuta no portal Brasil Participativo e enviar sugestões, preferencialmente em PDF, para cotin.df.cosit@rfb.gov.br até 13/12.",
+      "fonte_nome": "Receita Federal",
+      "fonte_url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-prorroga-prazo-da-consulta-publica-sobre-a-regulamentacao-da-tributacao-das-altas-rendas-e-dos-lucros-e-dividendos"
+    },
+    {
+      "id": "2026-12-09-consulta-ipi-zfm",
+      "data": "2026-12-09",
+      "categoria": "Reforma Tributária",
+      "prioridade": "alta",
+      "prazo": "2026-12-14",
+      "titulo": "IPI na Zona Franca de Manaus: consulta sobre a lista de produtos vai até 14/12",
+      "resumo": "O prazo para sugestões sobre as listas preliminares de produtos que poderão continuar sujeitos ao IPI a partir de 1º de janeiro de 2027, por terem industrialização incentivada na Zona Franca de Manaus, foi prorrogado de 9 para 14 de dezembro de 2026.",
+      "base": "Art. 126 do ADCT (transição do IPI na reforma tributária) e consulta pública da Receita Federal.",
+      "vigencia": "As alíquotas de IPI mantidas passam a valer em 1º/01/2027.",
+      "publico": "Indústrias do Polo Industrial de Manaus, importadores, contadores e consultores que atendem empresas da ZFM.",
+      "providencia": "Conferir, por NCM, se os seus produtos constam nas listas preliminares e enviar pedidos de inclusão, exclusão ou correção para cotin.df.cosit@rfb.gov.br, preferencialmente em PDF, até 14/12.",
+      "fonte_nome": "Receita Federal (via LegisWeb)",
+      "fonte_url": "https://www.legisweb.com.br/noticia/?id=35129"
+    },
+    {
+      "id": "2026-12-09-calculadora-cbs-ibs",
+      "data": "2026-12-09",
+      "categoria": "Reforma Tributária",
+      "prioridade": "media",
+      "titulo": "Calculadora oficial de CBS e IBS: simulador online gratuito e código aberto",
+      "resumo": "A Receita disponibiliza a Calculadora de Tributos, motor de cálculo oficial da Reforma Tributária do Consumo. Há um simulador online que funciona no computador, no celular e no tablet, e o código-fonte foi publicado no GitHub. A ferramenta está em fase de testes (versão beta).",
+      "base": "Reforma Tributária do Consumo (LC nº 214/2025).",
+      "vigencia": "Disponível agora, em versão beta. Regras e parâmetros podem mudar durante a transição.",
+      "publico": "Empresas, contadores, consultores e desenvolvedores de sistemas.",
+      "providencia": "Testar o simulador com operações reais da empresa e comparar com o cálculo do sistema de notas ou ERP. O resultado é simulação e não substitui a análise do contador.",
+      "fonte_nome": "Receita Federal",
+      "fonte_url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/novembro/receita-federal-publica-primeiro-codigo-fonte-aberto-no-github-e-amplia-transparencia-da-reforma-tributaria",
+      "acao_texto": "Ver a página da calculadora",
+      "acao_url": "/calculadora-ibs-cbs.html"
+    }
+  ]
+}
