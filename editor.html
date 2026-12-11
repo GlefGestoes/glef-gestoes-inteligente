@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel do Editor | Glef</title>
+    <meta name="description" content="Ferramenta interna para atualizar o Radar e o Blog.">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="canonical" href="https://www.glef.com.br/editor.html">
+    <meta name="theme-color" content="#111214">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Glef - Gestões Inteligentes">
+    <meta property="og:title" content="Painel do Editor | Glef">
+    <meta property="og:description" content="Ferramenta interna para atualizar o Radar e o Blog.">
+    <meta property="og:url" content="https://www.glef.com.br/editor.html">
+    <meta property="og:image" content="https://www.glef.com.br/img/logocomnome.jpeg">
+    <link rel="icon" href="/img/logoico.ico?v=2" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/conteudo.css">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-64R4XPQ2B7"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+      try { if (localStorage.getItem('glef_cookies') === 'granted') gtag('consent', 'update', { analytics_storage: 'granted' }); } catch (e) {}
+      gtag('js', new Date());
+      gtag('config', 'G-64R4XPQ2B7');
+    </script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="/" class="logo">
+                <img src="/img/logo.png" alt="GLEF Logo" class="logo-img">
+                <span class="logo-text">Glef - Gestões Inteligentes</span>
+            </a>
+            <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="/">Menu</a></li>
+                <li><a href="/#contabil">Contábil</a></li>
+                <li><a href="/#ferramentas">Ferramentas</a></li>
+                <li><a href="/#dev">Dev</a></li>
+                <li><a href="/#dicas">Dicas</a></li>
+                <li><a href="/radar.html">Radar</a></li>
+                <li><a href="/blog/">Blog</a></li>
+                <li><a href="/sobre.html">Sobre</a></li>
+                <li><a href="/contato.html">Contato</a></li>
+            </ul>
+        </div>
+    </nav>
+    <main class="page">
+        <div class="container">
+            <header class="page-hero">
+                <p class="eyebrow">Área do editor</p>
+                <h1>Painel do Editor</h1>
+                <p class="lead">Atualize o Radar e o Blog preenchendo um formulário. Nada é publicado daqui: você baixa os arquivos prontos e os envia ao GitHub.</p>
+            </header>
+
+            <details class="ed-box ed-help" open>
+                <summary>Como publicar (leia uma vez)</summary>
+                <ol class="steps" style="margin-top:14px">
+                    <li>Preencha o formulário e clique no botão para <strong>gerar</strong>. Depois clique em <strong>Baixar</strong>.</li>
+                    <li>No GitHub, abra o repositório do site, entre na pasta indicada (<code>dados</code> ou <code>blog</code>), clique em <strong>Add file</strong> e depois em <strong>Upload files</strong>.</li>
+                    <li>Arraste os arquivos baixados (eles <strong>substituem</strong> os que têm o mesmo nome) e clique em <strong>Commit changes</strong>.</li>
+                    <li>Em 1 a 3 minutos a página no ar é atualizada. Se não aparecer, atualize com Ctrl+F5.</li>
+                </ol>
+                <p style="margin-top:14px"><strong>Como escrever um artigo:</strong> separe os parágrafos com uma linha em branco. Use <code>## Título de seção</code> para subtítulos, <code>- item</code> para listas, <code>**texto**</code> para negrito e <code>[texto do link](https://endereco)</code> para links.</p>
+                <p><strong>Importante:</strong> cite sempre a fonte oficial das informações tributárias e confira os dados antes de publicar.</p>
+            </details>
+
+            <div class="ed-tabs" role="tablist">
+                <button type="button" class="chip active" id="tabRadar" role="tab" aria-selected="true">Radar Tributário</button>
+                <button type="button" class="chip" id="tabBlog" role="tab" aria-selected="false">Blog</button>
+            </div>
+
+            <section class="ed-panel" id="panelRadar">
+                <div class="ed-box">
+                    <h2>Atualizações atuais do Radar</h2>
+                    <div id="rLoadFallback" hidden class="ed-status err">Não consegui ler o arquivo atual automaticamente. Selecione o <code>radar.json</code> que está no seu repositório: <input type="file" id="rFile" accept=".json,application/json"> ou <button type="button" class="chip" id="rBlank">começar uma lista nova</button></div>
+                    <ul class="ed-list" id="rList"></ul>
+                </div>
+                <div class="ed-box">
+                    <h2>Nova atualização</h2>
+                    <div class="ed-grid"><div class="ed-field full"><label for="r_titulo">Título <small>(curto e direto)</small></label><input id="r_titulo" type="text" maxlength="140"></div><div class="ed-field full"><label for="r_resumo">Resumo <small>(o que aconteceu, em 2 a 3 frases)</small></label><textarea id="r_resumo" ></textarea></div><div class="ed-field "><label for="r_cat">Categoria</label><input id="r_cat" type="text" list="catlist" placeholder="Ex.: Imposto de Renda"></div><div class="ed-field "><label for="r_prio">Prioridade</label><select id="r_prio"><option value="alta">Alta (urgente ou muito relevante)</option><option value="media">Atenção</option><option value="info">Informativo</option></select></div><div class="ed-field full"><label for="r_base">Base legal <small>(lei, instrução normativa, portaria)</small></label><input id="r_base" type="text"></div><div class="ed-field full"><label for="r_vig">Vigência <small>(quando vale)</small></label><input id="r_vig" type="text"></div><div class="ed-field full"><label for="r_pub">Quem é afetado</label><input id="r_pub" type="text"></div><div class="ed-field full"><label for="r_prov">O que fazer <small>(providência prática)</small></label><textarea id="r_prov" ></textarea></div><div class="ed-field "><label for="r_prazo">Prazo final <small>(opcional, aparece em "Próximos prazos")</small></label><input id="r_prazo" type="date"></div><div class="ed-field "><label for="r_fonte">Nome da fonte oficial</label><input id="r_fonte" type="text" placeholder="Ex.: Receita Federal"></div><div class="ed-field full"><label for="r_url">Link da fonte oficial <small>(começa com https://)</small></label><input id="r_url" type="url" placeholder="https://www.gov.br/..."></div></div>
+                    <div class="hero-actions">
+                        <button type="button" class="btn btn-sm" id="rAdd">Adicionar ao Radar</button>
+                        <button type="button" class="btn btn-sm btn-outline" id="rDownload">Baixar radar.json</button>
+                    </div>
+                    <div class="ed-status" id="rStatus" role="status">Preencha os campos, clique em "Adicionar" e depois em "Baixar radar.json". Envie o arquivo para a pasta <code>dados</code>.</div>
+                </div>
+            </section>
+
+            <section class="ed-panel" id="panelBlog" hidden>
+                <div class="ed-box">
+                    <h2>Artigos publicados</h2>
+                    <div id="bLoadFallback" hidden class="ed-status err">Não consegui ler a lista atual. Selecione o <code>posts.json</code> do seu repositório: <input type="file" id="bFile" accept=".json,application/json"> ou <button type="button" class="chip" id="bBlank">começar uma lista nova</button></div>
+                    <ul class="ed-list" id="bList"></ul>
+                </div>
+                <div class="ed-box">
+                    <h2>Novo artigo</h2>
+                    <div class="ed-grid"><div class="ed-field full"><label for="b_titulo">Título do artigo</label><input id="b_titulo" type="text" maxlength="120"></div><div class="ed-field "><label for="b_cat">Categoria</label><input id="b_cat" type="text" list="bcatlist" placeholder="Ex.: Reforma Tributária"></div><div class="ed-field "><label for="b_data">Data de publicação</label><input id="b_data" type="date"></div><div class="ed-field full"><label for="b_resumo">Resumo <small>(1 ou 2 frases, até 160 caracteres. Aparece na lista e no Google)</small></label><textarea id="b_resumo" maxlength="200"></textarea></div><div class="ed-field full"><label for="b_slug">Nome do arquivo <small>(gerado do título; só letras minúsculas, números e hífens)</small></label><input id="b_slug" type="text"></div><div class="ed-field full tall"><label for="b_corpo">Texto do artigo <small>(veja as marcações em "Como escrever")</small></label><textarea id="b_corpo" ></textarea></div></div>
+                    <div class="hero-actions">
+                        <button type="button" class="btn btn-sm" id="bGen">Gerar artigo</button>
+                        <button type="button" class="btn btn-sm btn-outline" id="bPreview" disabled>Pré-visualizar</button>
+                        <button type="button" class="btn btn-sm btn-outline" id="bDlPost" disabled>Baixar artigo (.html)</button>
+                        <button type="button" class="btn btn-sm btn-outline" id="bDlIdx" disabled>Baixar posts.json</button>
+                    </div>
+                    <div class="ed-status" id="bStatus" role="status">Escreva o artigo e clique em "Gerar artigo". Envie o <code>.html</code> e o <code>posts.json</code> para a pasta <code>blog</code>.</div>
+                </div>
+            </section>
+
+            <datalist id="catlist"><option value="Imposto de Renda"><option value="Reforma Tributária"><option value="Simples Nacional e MEI"><option value="Trabalhista e eSocial"><option value="Previdenciário"><option value="Obrigações acessórias"><option value="Estadual e municipal"><option value="Outros"></datalist>
+            <datalist id="bcatlist"><option value="Reforma Tributária"><option value="Contabilidade"><option value="Impostos"><option value="Abrir empresa"><option value="MEI e Simples"><option value="Departamento pessoal"><option value="Tecnologia"></datalist>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="copyright">
+                <p>© 2026 GLEF - Gestões Inteligentes. Todos os direitos reservados. | CNPJ: 49.967.749/0001-00</p>
+                <p class="legal-links"><a href="/">Voltar ao site</a> <span aria-hidden="true">|</span> <a href="/privacidade.html">Política de Privacidade</a> <span aria-hidden="true">|</span> <button type="button" class="link-btn" data-cookie-prefs>Preferências de cookies</button></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/nav.js"></script>
+    <script src="/js/blog-gerador.js"></script>
+    <script src="/js/editor.js"></script>
+    <script src="/js/consent.js"></script>
+</body>
+</html>
