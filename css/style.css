@@ -2076,6 +2076,9 @@ textarea.fer-input { resize: vertical; min-height: 76px; }
 .promo-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
 .promo-btn:focus-visible, .fab-main:focus-visible, .fab-list a:focus-visible, .card-media:focus-visible, .promo-slot:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
 
+/* Banner — Reforma Tributária (mesmo desenho do banner do certificado) */
+.promo-wrap--reforma { padding-bottom: 0; }
+.promo-reforma .promo-tag { color: var(--pink); }
 /* Banner 2 — espaço para futuras propagandas (preenchido via GLEF_ADS no script.js) */
 .promo-slot { display: flex; align-items: center; gap: 22px; padding: 18px 24px; border: 1px dashed var(--border-dark); border-radius: 14px; background: rgba(255, 255, 255, 0.02); text-decoration: none; transition: border-color 0.3s; }
 .promo-slot:hover { border-color: var(--mint); }
