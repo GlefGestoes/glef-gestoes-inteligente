@@ -1,0 +1,14 @@
+{
+  "fonte": "arquivos",
+  "comentario": "fonte = 'arquivos' usa os .json desta pasta (recomendado). Troque para 'drive' para ler direto do Google Drive; se falhar, o site volta para os arquivos. Veja COMO-ATUALIZAR.md.",
+  "drive": {
+    "produtos": {
+      "pubId": "",
+      "abas": { "Início": null, "Tabela NCM": null, "Enquadramentos": null, "Imposto Seletivo": null, "Calculadora Veículos": null, "Combustíveis": null, "cClassTrib": null, "Parâmetros": null, "Leia-me": null }
+    },
+    "servicos": {
+      "pubId": "",
+      "abas": { "Início": null, "Tabela completa": null, "Itens LC 116": null, "Reduções LC 214": null, "cClassTrib": null, "Parâmetros": null, "Leia-me": null }
+    }
+  }
+}
