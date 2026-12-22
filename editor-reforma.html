@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atualizar Reforma Tributária | Painel do Editor</title>
+    <meta name="description" content="Ferramenta interna para atualizar a base da Reforma Tributária.">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="canonical" href="https://www.glef.com.br/editor-reforma.html">
+    <meta name="theme-color" content="#111214">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Glef - Gestões Inteligentes">
+    <meta property="og:title" content="Atualizar Reforma Tributária | Painel do Editor">
+    <meta property="og:description" content="Ferramenta interna para atualizar a base da Reforma Tributária.">
+    <meta property="og:url" content="https://www.glef.com.br/editor-reforma.html">
+    <meta property="og:image" content="https://www.glef.com.br/img/logocomnome.jpeg">
+    <link rel="icon" href="/img/logoico.ico?v=2" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/conteudo.css">
+    <link rel="stylesheet" href="/css/reforma.css">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-64R4XPQ2B7"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+      try { if (localStorage.getItem('glef_cookies') === 'granted') gtag('consent', 'update', { analytics_storage: 'granted' }); } catch (e) {}
+      gtag('js', new Date());
+      gtag('config', 'G-64R4XPQ2B7');
+    </script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="/" class="logo">
+                <img src="/img/logo.png" alt="GLEF Logo" class="logo-img">
+                <span class="logo-text">Glef - Gestões Inteligentes</span>
+            </a>
+            <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="/">Menu</a></li>
+                <li><a href="/#contabil">Contábil</a></li>
+                <li><a href="/#ferramentas">Ferramentas</a></li>
+                <li><a href="/#dev">Dev</a></li>
+                <li><a href="/#dicas">Dicas</a></li>
+                <li><a href="/radar.html">Radar</a></li>
+                <li><a href="/reforma-tributaria.html">Reforma</a></li>
+                <li><a href="/blog/">Blog</a></li>
+                <li><a href="/sobre.html">Sobre</a></li>
+                <li><a href="/contato.html">Contato</a></li>
+            </ul>
+        </div>
+    </nav>
+    <main class="page rf-page">
+        <div class="container">
+            <header class="page-hero">
+                <p class="eyebrow">Área do editor</p>
+                <h1>Atualizar a Reforma Tributária</h1>
+                <p class="lead">Mantenha as planilhas no Google Drive. Quando alterar algo, baixe o .xlsx, solte aqui e envie os arquivos gerados ao GitHub. Nada é publicado daqui.</p>
+                <div class="hero-actions"><a class="btn btn-sm btn-outline" href="/editor.html">Voltar ao painel do Radar e Blog</a></div>
+            </header>
+
+            <details class="ed-box ed-help" open>
+                <summary>Como atualizar (leia uma vez)</summary>
+                <ol class="steps" style="margin-top:14px">
+                    <li>No <strong>Google Drive</strong>, abra a planilha, edite o que precisar e use <strong>Arquivo &gt; Fazer download &gt; Microsoft Excel (.xlsx)</strong>. Se a planilha estiver como .xlsx no Drive, baixe o arquivo direto.</li>
+                    <li>Solte os arquivos na área abaixo (pode soltar os dois de uma vez). O painel reconhece sozinho qual é a de <strong>produtos (NCM)</strong> e qual é a de <strong>serviços</strong>.</li>
+                    <li>Confira o resumo (quantidade de linhas, data de referência e avisos) e clique em <strong>Baixar</strong>.</li>
+                    <li>No GitHub, abra a pasta <code>dados/reforma</code> &gt; <strong>Add file</strong> &gt; <strong>Upload files</strong> &gt; arraste os arquivos baixados (eles substituem os antigos) &gt; <strong>Commit changes</strong>. Em alguns minutos o site mostra os dados novos.</li>
+                </ol>
+                <p class="rf-note">Os nomes das abas e dos cabeçalhos precisam continuar iguais aos da planilha original. A ordem das colunas pode mudar.</p>
+            </details>
+
+            <section class="rf-box" style="border-top:1px solid var(--border-dark);border-radius:12px;margin-top:22px">
+                <label class="sn-calc-label" for="edArq">Planilhas (.xlsx)</label>
+                <input id="edArq" class="sn-calc-input" type="file" accept=".xlsx,.xlsm" multiple>
+                <div id="edRes" class="rf-out" aria-live="polite"></div>
+                <div class="sn-calc-btn-group" id="edBtns" hidden></div>
+            </section>
+
+            <details class="ed-box" style="margin-top:22px">
+                <summary>Opcional: ler direto do Google Drive (sem passar pelo GitHub)</summary>
+                <ol class="steps" style="margin-top:14px">
+                    <li>No Drive, abra o .xlsx com o Google Planilhas e use <strong>Arquivo &gt; Salvar como Planilha Google</strong>.</li>
+                    <li>Em <strong>Arquivo &gt; Compartilhar &gt; Publicar na Web</strong>, escolha uma aba, o formato <strong>Valores separados por vírgula (.csv)</strong> e publique. Repita para cada aba usada (lista abaixo).</li>
+                    <li>De cada link publicado copie o código <code>2PACX-...</code> (igual para todas as abas) e o número depois de <code>gid=</code> (um por aba).</li>
+                    <li>Preencha esses códigos no arquivo <code>dados/reforma/config.json</code> e troque <code>"fonte"</code> para <code>"drive"</code>. Se o Drive falhar, o site volta sozinho para os arquivos do GitHub.</li>
+                </ol>
+                <p class="rf-note warn">No modo Drive o site lê os valores como aparecem na planilha. Deixe as colunas de redução e de alíquota com formato de porcentagem e casas decimais suficientes (ex.: 7,623%), senão o arredondamento muda o cálculo. O modo por arquivos não tem esse risco.</p>
+                <p class="rf-note" id="edAbas"></p>
+            </details>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="copyright">
+                <p>© 2026 GLEF - Gestões Inteligentes. Todos os direitos reservados. | CNPJ: 49.967.749/0001-00</p>
+                <p class="legal-links"><a href="/">Voltar ao site</a> <span aria-hidden="true">|</span> <a href="/privacidade.html">Política de Privacidade</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="/js/nav.js"></script>
+    <script src="/js/reforma-dados.js"></script>
+    <script src="/js/editor-reforma.js"></script>
+    <script src="/js/consent.js"></script>
+</body>
+</html>

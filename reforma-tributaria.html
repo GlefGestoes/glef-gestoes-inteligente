@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reforma Tributária 2027: consulta por NCM e serviço, IBS, CBS e Imposto Seletivo | Glef</title>
+    <meta name="description" content="Consulte o enquadramento de produtos (NCM) e serviços (LC 116 e NBS) na Reforma Tributária de 2027, veja o cClassTrib, as reduções, a base legal e calcule IBS, CBS e Imposto Seletivo.">
+    <link rel="canonical" href="https://www.glef.com.br/reforma-tributaria.html">
+    <meta name="theme-color" content="#111214">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Glef - Gestões Inteligentes">
+    <meta property="og:title" content="Reforma Tributária 2027: consulta e cálculo | Glef">
+    <meta property="og:description" content="Consulta por NCM e por serviço, com cClassTrib, reduções, base legal e simulação de IBS, CBS e Imposto Seletivo.">
+    <meta property="og:url" content="https://www.glef.com.br/reforma-tributaria.html">
+    <meta property="og:image" content="https://www.glef.com.br/img/logocomnome.jpeg">
+    <link rel="icon" href="/img/logoico.ico?v=2" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/conteudo.css">
+    <link rel="stylesheet" href="/css/reforma.css">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-64R4XPQ2B7"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+      try { if (localStorage.getItem('glef_cookies') === 'granted') gtag('consent', 'update', { analytics_storage: 'granted' }); } catch (e) {}
+      gtag('js', new Date());
+      gtag('config', 'G-64R4XPQ2B7');
+    </script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="/" class="logo">
+                <img src="/img/logo.png" alt="GLEF Logo" class="logo-img">
+                <span class="logo-text">Glef - Gestões Inteligentes</span>
+            </a>
+            <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="/">Menu</a></li>
+                <li><a href="/#contabil">Contábil</a></li>
+                <li><a href="/#ferramentas">Ferramentas</a></li>
+                <li><a href="/#dev">Dev</a></li>
+                <li><a href="/#dicas">Dicas</a></li>
+                <li><a href="/radar.html">Radar</a></li>
+                <li><a href="/reforma-tributaria.html" class="active" aria-current="page">Reforma</a></li>
+                <li><a href="/blog/">Blog</a></li>
+                <li><a href="/sobre.html">Sobre</a></li>
+                <li><a href="/contato.html">Contato</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="page rf-page">
+        <div class="container">
+            <header class="page-hero">
+                <p class="eyebrow">Reforma Tributária 2027</p>
+                <h1>Consulte e calcule IBS, CBS e Imposto Seletivo</h1>
+                <p class="lead" id="rfLead">Veja o enquadramento de cada produto (NCM) e serviço (LC 116 e NBS), com cClassTrib, reduções e base legal, e simule o valor dos tributos.</p>
+                <div class="hero-actions">
+                    <a class="btn btn-sm" href="#rfTabs">Começar a consulta</a>
+                    <a class="btn btn-sm btn-outline" href="https://wa.me/5592984801522?text=Ol%C3%A1%21%20Usei%20a%20consulta%20da%20Reforma%20Tribut%C3%A1ria%20da%20Glef%20e%20gostaria%20de%20ajuda%20com%20o%20enquadramento." target="_blank" rel="noopener noreferrer">Falar com a Glef</a>
+                </div>
+            </header>
+
+            <div class="rf-params" aria-label="Parâmetros do cálculo">
+                <label class="rf-year">Ano de referência
+                    <select id="rfAno" class="sn-calc-input" aria-describedby="rfAnoNota"></select>
+                </label>
+                <div class="rf-rates" id="rfRates"></div>
+                <p class="rf-year-note" id="rfAnoNota"></p>
+            </div>
+
+            <div class="stats" id="rfStats"></div>
+
+            <div class="calc-tabs-wrapper" id="rfTabs">
+                <div class="calc-tabs-header">
+                    <i class="fas fa-scale-balanced"></i>
+                    <span>Reforma Tributária</span>
+                    <small class="calc-note" id="rfRef">Valores estimados. Não substituem a análise de um contador.</small>
+                </div>
+                <div class="calc-tabs" role="tablist">
+                    <button class="calc-tab active" role="tab" data-rf="produtos">Produtos (NCM)</button>
+                    <button class="calc-tab" role="tab" data-rf="servicos">Serviços</button>
+                    <button class="calc-tab" role="tab" data-rf="is">Imposto Seletivo</button>
+                    <button class="calc-tab" role="tab" data-rf="combustiveis">Combustíveis</button>
+                    <button class="calc-tab" role="tab" data-rf="tabelas">Pesquisar tabelas</button>
+                    <button class="calc-tab" role="tab" data-rf="leia-me">Leia-me e fontes</button>
+                </div>
+            </div>
+
+            <div id="rfLoad" class="empty" aria-live="polite">Carregando a base de dados...</div>
+
+            <!-- ============ PRODUTOS ============ -->
+            <section class="calc-panel rf-box active" id="rf-produtos" hidden>
+                <div class="sn-calc-header"><h2>Produtos: consulta por NCM</h2><p class="rf-desc" data-menu="Consulta">Digite um NCM e veja a tributação e a simulação do valor.</p></div>
+                <div class="chips rf-sub" role="tablist">
+                    <button class="chip active" data-sub="p-consulta">Consulta por NCM</button>
+                    <button class="chip" data-sub="p-lista">Minha lista de produtos</button>
+                </div>
+
+                <div class="rf-view" id="p-consulta">
+                    <div class="sn-calc-row">
+                        <div class="sn-calc-col rf-rel">
+                            <label class="sn-calc-label" for="pBusca">NCM ou nome do produto</label>
+                            <input id="pBusca" class="sn-calc-input" type="text" autocomplete="off" placeholder="Ex.: 2203.00.00, 22030000 ou cerveja" aria-autocomplete="list" aria-controls="pSug">
+                            <div class="rf-sug" id="pSug" role="listbox" hidden></div>
+                            <small class="rf-hint">Com ou sem pontos. Pode digitar parte do nome e escolher na lista.</small>
+                        </div>
+                        <div class="sn-calc-col">
+                            <label class="sn-calc-label" for="pValor">Valor do produto sem tributos (R$)</label>
+                            <input id="pValor" class="sn-calc-input" type="text" inputmode="decimal" value="1.000,00">
+                        </div>
+                        <div class="sn-calc-col">
+                            <label class="sn-calc-label" for="pOp">Etapa da operação (Imposto Seletivo)</label>
+                            <select id="pOp" class="sn-calc-input">
+                                <option value="nacional">Venda do fabricante (produção nacional)</option>
+                                <option value="importacao">Importação</option>
+                                <option value="outra">Venda em outra etapa (IS não incide)</option>
+                            </select>
+                            <small class="rf-hint">O Imposto Seletivo incide uma única vez, na primeira venda.</small>
+                        </div>
+                    </div>
+                    <div class="sn-calc-row" id="pFuel" hidden>
+                        <div class="sn-calc-col">
+                            <label class="sn-calc-label" for="pQtd">Quantidade (litros ou kg)</label>
+                            <input id="pQtd" class="sn-calc-input" type="text" inputmode="decimal" value="100">
+                        </div>
+                        <div class="sn-calc-col">
+                            <label class="sn-calc-label" for="pPer">Período da CBS por unidade</label>
+                            <select id="pPer" class="sn-calc-input"></select>
+                        </div>
+                    </div>
+                    <div class="sn-calc-btn-group">
+                        <button class="sn-calc-btn btn-calculate" id="pCalc" type="button">Consultar e calcular</button>
+                        <button class="sn-calc-btn btn-reset" id="pLimpa" type="button">Limpar</button>
+                        <button class="sn-calc-btn btn-print" data-print type="button">Imprimir</button>
+                    </div>
+                    <div id="pRes" class="rf-out" aria-live="polite"></div>
+                </div>
+
+                <div class="rf-view" id="p-lista" hidden>
+                    <label class="sn-calc-label" for="pLista">Cole sua lista (até 1.000 linhas): NCM; nome do produto (opcional); valor (opcional)</label>
+                    <textarea id="pLista" class="sn-calc-input rf-text" rows="7" spellcheck="false" placeholder="2203.00.00; Cerveja long neck; 1000&#10;1905.40.00; Torrada; 500&#10;3004.90.99"></textarea>
+                    <small class="rf-hint">Uma linha por produto. Aceita colar direto do Excel (colunas separadas por tabulação) ou usar ponto e vírgula.</small>
+                    <div class="sn-calc-btn-group">
+                        <button class="sn-calc-btn btn-calculate" id="pListaGo" type="button">Conferir lista</button>
+                        <button class="sn-calc-btn btn-reset" id="pListaLimpa" type="button">Limpar</button>
+                        <button class="sn-calc-btn btn-print" id="pListaCsv" type="button">Baixar CSV</button>
+                    </div>
+                    <div id="pListaRes" class="rf-out" aria-live="polite"></div>
+                </div>
+            </section>
+
+            <!-- ============ SERVIÇOS ============ -->
+            <section class="calc-panel rf-box" id="rf-servicos" hidden>
+                <div class="sn-calc-header"><h2>Serviços: consulta por item da LC 116 ou NBS</h2><p class="rf-desc" data-menu="Consulta">Digite um item da LC 116 ou um NBS e veja a tributação e a simulação do valor.</p></div>
+                <div class="chips rf-sub" role="tablist">
+                    <button class="chip active" data-sub="s-consulta">Consulta por serviço</button>
+                    <button class="chip" data-sub="s-lista">Minha lista de serviços</button>
+                </div>
+
+                <div class="rf-view" id="s-consulta">
+                    <div class="sn-calc-row">
+                        <div class="sn-calc-col rf-rel">
+                            <label class="sn-calc-label" for="sBusca">Item da LC 116, NBS ou nome do serviço</label>
+                            <input id="sBusca" class="sn-calc-input" type="text" autocomplete="off" placeholder="Ex.: 17.19, 1.1302.21.00 ou contabilidade" aria-autocomplete="list" aria-controls="sSug">
+                            <div class="rf-sug" id="sSug" role="listbox" hidden></div>
+                            <small class="rf-hint">Item com 2 dígitos antes do ponto (17.19 ou 1719). NBS com 9 dígitos.</small>
+                        </div>
+                        <div class="sn-calc-col">
+                            <label class="sn-calc-label" for="sValor">Valor do serviço sem tributos (R$)</label>
+                            <input id="sValor" class="sn-calc-input" type="text" inputmode="decimal" value="10.000,00">
+                        </div>
+                    </div>
+                    <div class="sn-calc-row">
+                        <div class="sn-calc-col" id="sNbsBox" hidden>
+                            <label class="sn-calc-label" for="sNbs">NBS do serviço</label>
+                            <select id="sNbs" class="sn-calc-input"></select>
+                            <small class="rf-hint" id="sNbsHint">O mesmo item pode ter enquadramentos diferentes conforme o NBS.</small>
+                        </div>
+                        <div class="sn-calc-col">
+                            <label class="sn-calc-label" for="sRed">Redução a aplicar na simulação</label>
+                            <select id="sRed" class="sn-calc-input">
+                                <option value="">Pela classificação do serviço</option>
+                                <option value="0">Sem redução (0%)</option>
+                                <option value="0.3">Redução de 30%</option>
+                                <option value="0.6">Redução de 60%</option>
+                                <option value="1">Alíquota zero (100%)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="sn-calc-btn-group">
+                        <button class="sn-calc-btn btn-calculate" id="sCalc" type="button">Consultar e calcular</button>
+                        <button class="sn-calc-btn btn-reset" id="sLimpa" type="button">Limpar</button>
+                        <button class="sn-calc-btn btn-print" data-print type="button">Imprimir</button>
+                    </div>
+                    <div id="sRes" class="rf-out" aria-live="polite"></div>
+                </div>
+
+                <div class="rf-view" id="s-lista" hidden>
+                    <label class="sn-calc-label" for="sLista">Cole sua lista (até 1.000 linhas): item da LC 116 ou NBS; nome do serviço (opcional); valor (opcional)</label>
+                    <textarea id="sLista" class="sn-calc-input rf-text" rows="7" spellcheck="false" placeholder="17.19; Contabilidade; 10000&#10;1.1302.21.00; Programação; 5000&#10;07.02"></textarea>
+                    <small class="rf-hint">Código com mais de um enquadramento aparece como "Varia por NBS": informe o NBS de 9 dígitos.</small>
+                    <div class="sn-calc-btn-group">
+                        <button class="sn-calc-btn btn-calculate" id="sListaGo" type="button">Conferir lista</button>
+                        <button class="sn-calc-btn btn-reset" id="sListaLimpa" type="button">Limpar</button>
+                        <button class="sn-calc-btn btn-print" id="sListaCsv" type="button">Baixar CSV</button>
+                    </div>
+                    <div id="sListaRes" class="rf-out" aria-live="polite"></div>
+                </div>
+            </section>
+
+            <!-- ============ IMPOSTO SELETIVO ============ -->
+            <section class="calc-panel rf-box" id="rf-is" hidden>
+                <div class="sn-calc-header"><h2>Imposto Seletivo: alíquotas de 2027</h2><p class="rf-desc" id="isDesc">Alíquotas, fatores e exceções de cada categoria.</p></div>
+                <div class="rf-scroll"><table class="rf-table" id="isTab"></table></div>
+                <div id="isNotas" class="notice"></div>
+
+                <div class="sn-calc-header rf-sep"><h2>Calculadora do IS de veículos</h2><p class="rf-desc">Escolha as opções do veículo. Cálculo conforme a MP 1.399/2026, Anexos I, II, III e V.</p></div>
+                <div class="sn-calc-row">
+                    <div class="sn-calc-col"><label class="sn-calc-label" for="vTipo">Tipo de veículo</label>
+                        <select id="vTipo" class="sn-calc-input"><option value="IS10">Passageiros (87.03)</option><option value="IS11">Picapes e veículos de carga leves (87.04)</option></select></div>
+                    <div class="sn-calc-col"><label class="sn-calc-label" for="vValor">Valor do veículo sem tributos (R$, opcional)</label>
+                        <input id="vValor" class="sn-calc-input" type="text" inputmode="decimal" placeholder="Ex.: 120.000,00"></div>
+                </div>
+                <div class="sn-calc-row" id="vCrit"></div>
+                <div class="sn-calc-row">
+                    <div class="sn-calc-col"><label class="sn-calc-label" for="vImp">Veículo importado?</label>
+                        <select id="vImp" class="sn-calc-input"><option value="0">Não</option><option value="1">Sim</option></select></div>
+                    <div class="sn-calc-col"><label class="sn-calc-label" for="vIsento">Hipótese de alíquota zero</label>
+                        <select id="vIsento" class="sn-calc-input"><option value="0">Nenhuma</option><option value="1">PcD, TEA, taxista habilitado ou versão sustentável registrada</option></select></div>
+                </div>
+                <div class="sn-calc-btn-group">
+                    <button class="sn-calc-btn btn-calculate" id="vCalc" type="button">Calcular</button>
+                    <button class="sn-calc-btn btn-reset" id="vLimpa" type="button">Limpar</button>
+                </div>
+                <div id="vRes" class="rf-out" aria-live="polite"></div>
+            </section>
+
+            <!-- ============ COMBUSTÍVEIS ============ -->
+            <section class="calc-panel rf-box" id="rf-combustiveis" hidden>
+                <div class="sn-calc-header"><h2>Combustíveis: CBS monofásica</h2><p class="rf-desc">Valor fixo por unidade, cobrado uma única vez na cadeia. cClassTrib 620001 na origem e 620006 na revenda.</p></div>
+                <div class="rf-scroll"><table class="rf-table" id="cbTab"></table></div>
+                <div id="cbNotas" class="notice"></div>
+                <div class="sn-calc-header rf-sep"><h2>Calculadora de combustível</h2></div>
+                <div class="sn-calc-row">
+                    <div class="sn-calc-col"><label class="sn-calc-label" for="cbSel">Combustível</label><select id="cbSel" class="sn-calc-input"></select></div>
+                    <div class="sn-calc-col"><label class="sn-calc-label" for="cbPer">Período</label><select id="cbPer" class="sn-calc-input"></select></div>
+                </div>
+                <div class="sn-calc-row">
+                    <div class="sn-calc-col"><label class="sn-calc-label" for="cbQtd" id="cbQtdL">Quantidade</label><input id="cbQtd" class="sn-calc-input" type="text" inputmode="decimal" value="1.000"></div>
+                    <div class="sn-calc-col"><label class="sn-calc-label" for="cbVal">Valor da operação sem tributos (R$)</label><input id="cbVal" class="sn-calc-input" type="text" inputmode="decimal" value="6.000,00"></div>
+                </div>
+                <div class="sn-calc-btn-group">
+                    <button class="sn-calc-btn btn-calculate" id="cbCalc" type="button">Calcular</button>
+                    <button class="sn-calc-btn btn-reset" id="cbLimpa" type="button">Limpar</button>
+                </div>
+                <div id="cbRes" class="rf-out" aria-live="polite"></div>
+            </section>
+
+            <!-- ============ PESQUISAR TABELAS ============ -->
+            <section class="calc-panel rf-box" id="rf-tabelas" hidden>
+                <div class="sn-calc-header"><h2>Pesquisar nas tabelas</h2><p class="rf-desc">Todos os códigos, com filtros por tratamento e redução. Clique em uma linha de NCM ou de serviço para consultar e calcular.</p></div>
+                <div class="sn-calc-row">
+                    <div class="sn-calc-col"><label class="sn-calc-label" for="qDs">Tabela</label>
+                        <select id="qDs" class="sn-calc-input">
+                            <option value="ncm">Produtos: tabela NCM</option>
+                            <option value="srv">Serviços: item da LC 116 × NBS</option>
+                            <option value="cc">cClassTrib (produtos)</option>
+                            <option value="ccs">cClassTrib (NFS-e)</option>
+                            <option value="red">Reduções para serviços (LC 214)</option>
+                        </select></div>
+                    <div class="sn-calc-col"><label class="sn-calc-label" for="qTxt">Buscar</label>
+                        <input id="qTxt" class="sn-calc-input" type="search" placeholder="Código, nome ou palavra da descrição"></div>
+                </div>
+                <div class="sn-calc-row">
+                    <div class="sn-calc-col"><label class="sn-calc-label" for="qF1">Redução</label><select id="qF1" class="sn-calc-input"></select></div>
+                    <div class="sn-calc-col"><label class="sn-calc-label" for="qF2">Segurança do enquadramento</label><select id="qF2" class="sn-calc-input"></select></div>
+                    <div class="sn-calc-col" id="qF3Box"><label class="sn-calc-label" for="qF3">Imposto Seletivo</label>
+                        <select id="qF3" class="sn-calc-input"><option value="">Todos</option><option value="Sim">Somente sujeitos ao IS</option></select></div>
+                </div>
+                <div class="rf-bar"><span id="qCount" aria-live="polite"></span><button class="sn-calc-btn btn-print rf-mini" id="qCsv" type="button">Baixar CSV</button></div>
+                <div class="rf-scroll"><table class="rf-table rf-click" id="qTab"></table></div>
+                <div class="rf-pager"><button class="chip" id="qPrev" type="button">Anterior</button><span id="qPg"></span><button class="chip" id="qNext" type="button">Próxima</button></div>
+            </section>
+
+            <!-- ============ LEIA-ME ============ -->
+            <section class="calc-panel rf-box prose" id="rf-leia-me" hidden>
+                <div class="sn-calc-header"><h2>Leia-me: como usar, critérios e fontes</h2></div>
+                <div class="rf-legend" id="leiaLegenda"></div>
+                <h2>Produtos (NCM)</h2><dl class="rf-dl" id="leiaProd"></dl>
+                <h2>Serviços (LC 116 e NBS)</h2><dl class="rf-dl" id="leiaServ"></dl>
+                <h2>Transição das alíquotas</h2><div class="rf-scroll"><table class="rf-table" id="leiaTrans"></table></div>
+                <p class="post-note" id="leiaNotas"></p>
+            </section>
+
+            <p class="notice"><strong>Material de apoio, não oficial.</strong> <span id="rfAviso">Confirme o enquadramento com o contador responsável antes de emitir documentos fiscais.</span> A Glef não é órgão do governo e a consulta não promete economia nem resultado. O cálculo mostra apenas IBS, CBS e Imposto Seletivo: não inclui ICMS, ISS, IPI, PIS/Cofins, IRPJ, CSLL, Simples Nacional, Zona Franca de Manaus nem créditos.</p>
+
+            <div class="cta-box">
+                <h2>Precisa validar o enquadramento da sua empresa?</h2>
+                <p>O cClassTrib depende da operação: produto, uso, comprador e regime. A equipe contábil da Glef confere os seus códigos antes de você parametrizar o sistema ou emitir notas.</p>
+                <a class="btn btn-sm" href="https://wa.me/5592984801522?text=Ol%C3%A1%21%20Gostaria%20de%20validar%20o%20enquadramento%20dos%20meus%20produtos%20e%20servi%C3%A7os%20na%20Reforma%20Tribut%C3%A1ria." target="_blank" rel="noopener noreferrer">Falar com um contador</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="copyright">
+                <p>© 2026 GLEF - Gestões Inteligentes. Todos os direitos reservados. | CNPJ: 49.967.749/0001-00</p>
+                <p class="legal-links"><a href="/">Voltar ao site</a> <span aria-hidden="true">|</span> <a href="/privacidade.html">Política de Privacidade</a> <span aria-hidden="true">|</span> <button type="button" class="link-btn" data-cookie-prefs>Preferências de cookies</button></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/nav.js"></script>
+    <script src="/js/reforma-dados.js"></script>
+    <script src="/js/reforma.js"></script>
+    <script src="/js/consent.js"></script>
+</body>
+</html>
