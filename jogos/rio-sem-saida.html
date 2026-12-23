@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Rio Sem Saída</title>
+<style>
+body{margin:0;background:#12303a;color:#fff;font:bold 16px monospace;text-align:center;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{display:block;margin:8px auto;width:min(96vw,70vh);image-rendering:pixelated}
+button{width:64px;height:56px;margin:3px;font-size:24px;border:0;border-radius:6px;background:#f2b705;touch-action:none}
+</style>
+</head>
+<body>
+<canvas id="c" width="160" height="144"></canvas>
+<div><button data-k="ArrowUp" aria-label="Cima">▲</button></div>
+<div><button data-k="ArrowLeft" aria-label="Esquerda">◀</button><button data-k="ArrowDown" aria-label="Baixo">▼</button><button data-k="ArrowRight" aria-label="Direita">▶</button></div>
+<script>
+const g=document.getElementById('c').getContext('2d');
+const cores={o:'#ff8c1a',k:'#111',w:'#fff',j:'#2f7d32',y:'#ffe14d',v:'#ff4fa3',c:'#dfe8ee',n:'#35e0b0',z:'#8a9499',e:'#1f7a5a',u:'#2fd4ff',d:'#1b4d20',p:'#8a4b3c',m:'#7a4a2a',s:'#c98c63',r:'#d9363e'};
+const peixe=['...oo...','..oooo..','.kooook.','.oooooo.','..oooo..','...oo...','..oooo..','.oo..oo.'];
+// jacaré-açu
+const jacare=['...jjjj...','..wjjjjw..','..kjjjjk..','...jjjj...','.jjjddjjj.','...jddj...','...jddj...','.jjjddjjj.','...jddj...','...jjjj...','....jj....','....jj....','.....j....'];
+const grandao=['....pppp....','..pppppppp..','.pwkppppkwp.','pppppppppppp','pppppppppppp','.pppppppppp.','..pppppppp..','....pppp....','..pppppppp..','.ppp....ppp.'];
+const pescador=['..rrrr..','...ss...','...ss...','..rrrr..','.rrrrrr.','s.rrrr.s','..mmmm..','..m..m..'];
+const barco=['......ss......','......rr......','.....rrrr.....','mmmmmmmmmmmmmm','.mmmmmmmmmmmm.','...mmmmmmmm...'];
+function spr(s,x,y){s.forEach((l,j)=>[...l].forEach((c,i)=>{if(cores[c]){g.fillStyle=cores[c];g.fillRect((x|0)+i,(y|0)+j,1,1)}}))}
+function ret(c,x,y,w,h){g.fillStyle=c;g.fillRect(x|0,y|0,w,h)}
+const nomeGrande=o=>o.s==jacare?'Jacaré-açu':'Pirarucu';
+function txt(t,y,c){g.fillStyle=c||'#fff';g.textAlign='center';g.font='bold 8px monospace';g.fillText(t,80,y)}
+const AMAZONIA=[['Tucunaré','y','e','r'],['Tambaqui','z','k','k'],['Piranha','z','r','z'],['Aruanã','c','c','z'],['Pacu','z','c','r'],['Neon','u','r','u'],['Acará-disco','u','r','y'],['Matrinxã','c','c','r'],['Jaraqui','c','z','y'],['Surubim','c','k','z']];
+const pintar=(a,b,c)=>peixe.map((l,i)=>l.replace(/o/g,i>5?c:i==3||i==4?b:a));
+const META=1400;let riv=[],d=0,lugar=1,tela='inicio',fase=1,p,obs,pesc=[],tempo,corre=0;
+const rx=()=>34+Math.random()*80;
+function novo(o,y){o.y=y;o.x=rx();if(fase==1){o.s=Math.random()<.5?jacare:grandao}return o}
+function comeca(f){fase=f;tela='jogo';tempo=0;p={x:76,y:118};obs=[0,1,2].map(i=>novo({},-30-i*55));
+ pesc=(f==1?[0,1]:[0,1,2,3]).map(i=>({y:-20-i*(f==1?92:46),lado:i%2,linha:f==1?30:35+Math.random()*25}));
+ if(f==2)obs=[];
+ d=0;riv=[...AMAZONIA].sort(()=>Math.random()-.5).slice(0,5).map(([nome,a,b,c],i)=>({d:0,x:38+i*18,v:39+Math.random()*8,nome,s:pintar(a,b,c)}));}
+const K={};
+function acao(){if(tela=='inicio')comeca(1);else if(tela=='perdeu')comeca(fase);else if(tela=='meio')comeca(2);else if(tela=='fim')comeca(1)}
+addEventListener('keydown',e=>{if(e.key.startsWith('Arrow')){e.preventDefault();K[e.key]=1;if(!e.repeat)acao()}});
+addEventListener('keyup',e=>K[e.key]=0);
+document.querySelectorAll('button').forEach(b=>{b.onpointerdown=()=>{K[b.dataset.k]=1;acao()};b.onpointerup=b.onpointerleave=b.onpointercancel=()=>K[b.dataset.k]=0});
+document.getElementById('c').onclick=acao;
+function atualiza(dt){
+ tempo+=dt;
+ p.x=Math.max(31,Math.min(121,p.x+((K.ArrowRight||0)-(K.ArrowLeft||0))*65*dt));
+ p.y=Math.max(12,Math.min(134,p.y+((K.ArrowDown||0)-(K.ArrowUp||0))*65*dt));
+ obs.forEach(o=>{
+  o.y+=48*dt;if(o.y>150)novo(o,-20);
+  const w=o.s[0].length,h=o.s.length;
+  if(p.x+6>o.x+1&&p.x+2<o.x+w-1&&p.y+7>o.y&&p.y+1<o.y+h)tela='perdeu';
+ });
+ pesc.forEach(o=>{
+  o.y+=36*dt;if(o.y>160){o.y-=184;if(fase==2)o.linha=35+Math.random()*25}
+  o.ax=o.lado?130-o.linha:30+o.linha;o.ay=o.y+10+Math.sin(tempo*3+o.lado*3)*4;
+  if(Math.abs(p.x+4-o.ax)<5&&Math.abs(p.y+4-o.ay)<5)tela='perdeu';
+ });
+ d+=(30+(134-p.y)*.25)*dt;
+ riv.forEach((r,i)=>r.d+=(r.v+Math.sin(tempo*2+i*2)*8)*dt);
+ lugar=1+riv.filter(r=>r.d>d).length;
+ if(d>=META){tela=fase==1?'meio':'fim';telas[tela][1]='Você chegou em '+lugar+'º'}
+}
+function desenha(){
+ ret('#3f8f46',0,0,160,144);ret('#2389b8',30,0,100,144);
+ for(let y=(tempo*40)%24-24;y<144;y+=24){ret('#7fd0e8',48,y,8,1);ret('#7fd0e8',100,y+12,8,1);ret('#1f5e2c',10,y,10,10);ret('#1f5e2c',140,y+12,10,10)}
+ obs.forEach(o=>{spr(o.s,o.x,o.y);g.fillStyle='#ffd0d0';g.textAlign='center';g.font='6px monospace';g.fillText(nomeGrande(o),o.x+6,o.y-1)});
+ pesc.forEach(o=>{
+  const x=o.lado?142:10;spr(pescador,x,o.y);
+  if(o.ax===undefined)return;
+  const ponta=o.lado?x:x+8;
+  ret('#fff',Math.min(ponta,o.ax),o.y+5,Math.abs(o.ax-ponta),1);ret('#fff',o.ax,o.y+5,1,o.ay-o.y-5);
+  ret('#ddd',o.ax-2,o.ay,3,1);ret('#ddd',o.ax-2,o.ay-2,1,2);
+ });
+ const chegada=p.y-(META-d);
+ if(chegada>-6)for(let i=0;i<25;i++){ret(i%2?'#fff':'#111',30+i*4,chegada,4,3);ret(i%2?'#111':'#fff',30+i*4,chegada+3,4,3)}
+ riv.forEach(r=>{const x=r.x+Math.sin(tempo*3+r.v)*4,y=p.y-(r.d-d);spr(r.s,x,y);g.fillStyle='#fff';g.textAlign='center';g.font='6px monospace';g.fillText(r.nome,x+4,y-1)});
+ spr(peixe,p.x,p.y);
+ ret('#000',0,0,160,10);txt('FASE '+fase+'  '+lugar+'º/6  FALTA '+Math.max(0,Math.ceil((META-d)/10))+'m',8);
+}
+const telas={inicio:['RIO SEM SAIDA','Corrida de peixes!','Toque para jogar'],perdeu:['TE PEGARAM!','','Toque para tentar'],meio:['MUITO BEM!','Cuidado: pescadores','Toque para a fase 2'],fim:['PEIXE LIVRE!','Fim de jogo','Toque para repetir']};
+let antes=0;
+function loop(t){
+ const dt=Math.min((t-antes)/1000,.05)||0;antes=t;
+ if(tela=='jogo'){atualiza(dt)}
+ if(tela=='jogo')desenha();
+ else{ret('#12303a',8,30,144,84);const m=telas[tela];txt(m[0],52,'#f2b705');txt(m[1],70);txt(m[2],98)}
+ requestAnimationFrame(loop);
+}
+ret('#12303a',0,0,160,144);requestAnimationFrame(loop);
+</script>
+</body>
+</html>

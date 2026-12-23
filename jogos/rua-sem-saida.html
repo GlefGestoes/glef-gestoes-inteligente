@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Rua Sem Saída: Armadilhas</title>
+<style>
+body{margin:0;background:#1c2340;color:#fff;font:bold 16px monospace;text-align:center;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{display:block;margin:8px auto;width:min(98vw,130vh);image-rendering:pixelated}
+button{width:29%;max-width:110px;height:64px;margin:4px;font-size:26px;border:0;border-radius:8px;background:#5ee0c1;touch-action:none}
+</style>
+</head>
+<body>
+<canvas id="c" width="160" height="90"></canvas>
+<button data-k="ArrowLeft" aria-label="Esquerda">◀</button><button data-k="ArrowRight" aria-label="Direita">▶</button><button data-k="ArrowUp" aria-label="Pular">▲</button>
+<p>Setas ou botões. Não confie no chão.</p>
+<script>
+const g=document.getElementById('c').getContext('2d');
+const K={};
+let fase=1,mortes=0,fim=false,p,porta,buracos,espinhos,t,morto;
+function comeca(){
+ p={x:8,y:62,vy:0,chao:true};porta=145;buracos=[];espinhos=[];t={};morto=0;
+}
+function aperta(k){if(fim){fim=false;fase=1;mortes=0;comeca();return}K[k]=1;if(k=='ArrowUp'&&p.chao){p.vy=-150;p.chao=false}}
+addEventListener('keydown',e=>{if(e.key.startsWith('Arrow')||e.key==' '){e.preventDefault();if(!e.repeat)aperta(e.key==' '?'ArrowUp':e.key)}});
+addEventListener('keyup',e=>K[e.key==' '?'ArrowUp':e.key]=0);
+document.querySelectorAll('button').forEach(b=>{b.onpointerdown=()=>aperta(b.dataset.k);b.onpointerup=b.onpointerleave=b.onpointercancel=()=>K[b.dataset.k]=0});
+function armadilhas(dt){
+ if(fase==1){
+  if(!t.a&&p.x>35){t.a=1;buracos.push({x:50,w:20})}
+  if(!t.b&&p.x>85){t.b=1;espinhos.push({x:105,y:65})}
+  if(!t.c&&p.x>116){t.c=1;buracos.push({x:126,w:12})}
+ }else{
+  if(!t.a&&p.x>36){t.a={x:50,y:0};espinhos.push(t.a)}
+  if(t.a)t.a.y=Math.min(65,t.a.y+200*dt);
+  if(!t.b&&p.x>70){t.b={x:95,w:18};buracos.push(t.b)}
+  if(t.b)t.b.x=Math.max(75,t.b.x-30*dt);
+  if(!t.c&&p.x>130){t.c=1;porta=8}
+ }
+}
+function atualiza(dt){
+ if(morto){morto-=dt;if(morto<=0)comeca();return}
+ p.x=Math.max(0,Math.min(154,p.x+((K.ArrowRight||0)-(K.ArrowLeft||0))*55*dt));
+ armadilhas(dt);
+ p.vy+=450*dt;p.y+=p.vy*dt;
+ const noBuraco=buracos.some(b=>p.x+1>b.x&&p.x+5<b.x+b.w);
+ p.chao=false;
+ if(p.y>=62&&p.y<66&&!noBuraco){p.y=62;p.vy=0;p.chao=true}
+ const espetado=espinhos.some(s=>p.x+6>s.x+1&&p.x<s.x+7&&p.y+8>s.y+1&&p.y<s.y+5);
+ if(p.y>92||espetado){mortes++;morto=.6;return}
+ if(p.chao&&Math.abs(p.x-porta)<4){if(fase==1){fase=2;comeca()}else fim=true}
+}
+function ret(c,x,y,w,h){g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h)}
+function txt(s,y){g.fillStyle='#fff';g.textAlign='center';g.font='bold 8px monospace';g.fillText(s,80,y)}
+function desenha(){
+ ret('#5b4b8a',0,0,160,90);ret('#2b2147',0,70,160,20);ret('#5ee0c1',0,70,160,2);
+ buracos.forEach(b=>ret('#5b4b8a',b.x,70,b.w,20));
+ ret('#3a2418',porta-1,56,10,14);ret('#f2b705',porta+6,63,1,2);
+ espinhos.forEach(s=>{for(let i=0;i<5;i++){ret('#fff',s.x+i*.5,s.y+4-i,1,1);ret('#fff',s.x+3-i*.5,s.y+4-i,1,1);ret('#fff',s.x+4+i*.5,s.y+4-i,1,1);ret('#fff',s.x+7-i*.5,s.y+4-i,1,1)}});
+ if(morto)ret('#ff5470',p.x,Math.min(p.y,80),6,8);
+ else{ret('#3a2418',p.x,p.y,6,2);ret('#c98c63',p.x,p.y+2,6,3);ret('#111',p.x+1,p.y+3,1,1);ret('#111',p.x+4,p.y+3,1,1);ret('#fff',p.x,p.y+5,6,2);ret('#2d5fb8',p.x,p.y+7,2,1);ret('#2d5fb8',p.x+4,p.y+7,2,1)}
+ txt('FASE '+fase+'   MORTES '+mortes,10);
+ if(fim){ret('#1c2340',15,25,130,38);txt('VOCE ESCAPOU!',40);txt('Toque num botão',55)}
+}
+let antes=0;
+function loop(n){const dt=Math.min((n-antes)/1000,.03)||0;antes=n;if(!fim)atualiza(dt);desenha();requestAnimationFrame(loop)}
+comeca();requestAnimationFrame(loop);
+</script>
+</body>
+</html>
